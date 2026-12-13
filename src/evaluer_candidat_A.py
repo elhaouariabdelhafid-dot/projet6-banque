@@ -24,7 +24,7 @@ from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
 from benchmark_60_configurations import charger_donnees, diviser, variables
-
+from governance import controle_drift
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_FILE = ROOT / "config/policy_A.json"
@@ -170,7 +170,7 @@ def main():
         mlflow.log_artifact(str(POLICY_FILE), artifact_path="configuration")
         mlflow.log_artifact(str(Path(__file__)), artifact_path="code")
         mlflow.log_artifact(str(BENCHMARK), artifact_path="code")
-
+        mlflow.log_artifact(str(ROOT / "src/governance.py"), artifact_path="code")
         info = mlflow.sklearn.log_model(
             sk_model=modele,
             name="pipeline_svm",
@@ -219,7 +219,7 @@ def main():
         controles = {
             "performance": metriques["test_f1"] >= politique["min_f1"],
             "equite": ecart is not None and ecart <= politique["max_recall_gap"],
-            "drift": psi_max is not None and psi_max <= politique["max_psi"],
+            "drift": controle_drift(psi, politique),
             "documentation": doc_ok,
         }
         echecs = [nom for nom, ok in controles.items() if not ok]

@@ -1,0 +1,17 @@
+from math import isfinite
+
+
+def controle_drift(psi_par_variable, politique):
+    """Valider le drift si chaque variable surveillée a un PSI valide et admissible."""
+    variables = politique["psi_variables"].values()
+    seuil = politique["max_psi"]
+
+    if not variables:
+        return False
+
+    for nom in variables:
+        psi = psi_par_variable.get(nom)
+        if psi is None or not isfinite(psi) or not 0 <= psi <= seuil:
+            return False
+
+    return True
