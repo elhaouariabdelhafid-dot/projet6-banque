@@ -1,0 +1,22 @@
+{
+  "policy_version": "banque-v1",
+  "decision_margin": 0.0,
+  "min_f1": 0.52,
+  "max_recall_gap": 0.10,
+  "max_psi": 0.20,
+  "psi_variables": {
+    "X1": "LIMIT_BAL",
+    "X6": "PAY_0",
+    "X12": "BILL_AMT1",
+    "X18": "PAY_AMT1"
+  },
+  "required_model_card_fields": [
+    "version",
+    "usage",
+    "donnees",
+    "performance",
+    "equite",
+    "limites",
+    "surveillance"
+  ]
+}
