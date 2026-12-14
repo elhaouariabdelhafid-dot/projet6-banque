@@ -40,7 +40,7 @@ df = pd.get_dummies(
     df, columns=["EDUCATION", "MARRIAGE"], dtype=int
 )
 df["default"] = df.pop("default")
-
+df = df.drop(columns="ID")
 output = root / "data" / "processed" / "credit.csv"
 output.parent.mkdir(parents=True, exist_ok=True)
 df.to_csv(output, index=False)
