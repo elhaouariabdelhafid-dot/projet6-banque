@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from governance import controle_drift
+from governance import controle_drift, controle_performance
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,3 +39,10 @@ def test_drift_refuse_une_variable_absente():
     psi = psi_stables()
     del psi["PAY_0"]
     assert controle_drift(psi, POLITIQUE) is False
+@pytest.mark.parametrize(
+    "f1, attendu",
+    [(0.520, True), (0.519, False)],
+    ids=["seuil-exact-accepte", "sous-le-seuil-refuse"],
+)
+def test_controle_performance(f1, attendu):
+    assert controle_performance(f1, POLITIQUE) is attendu

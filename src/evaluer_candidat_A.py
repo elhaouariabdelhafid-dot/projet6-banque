@@ -24,7 +24,7 @@ from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
 from benchmark_60_configurations import charger_donnees, diviser, variables
-from governance import controle_drift
+from governance import controle_drift, controle_performance
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_FILE = ROOT / "config/policy_A.json"
@@ -217,7 +217,7 @@ def main():
         )
 
         controles = {
-            "performance": metriques["test_f1"] >= politique["min_f1"],
+            "performance": controle_performance(metriques.get("test_f1"), politique),
             "equite": ecart is not None and ecart <= politique["max_recall_gap"],
             "drift": controle_drift(psi, politique),
             "documentation": doc_ok,

@@ -15,3 +15,10 @@ def controle_drift(psi_par_variable, politique):
             return False
 
     return True
+
+
+def controle_performance(f1, politique):
+    """Accepter un F1 valide qui atteint le seuil de la politique."""
+    if f1 is None or not isfinite(f1):
+        return False
+    return politique["min_f1"] <= f1 <= 1.0
