@@ -1,0 +1,12 @@
+{
+  "candidat": "B",
+  "modele_source": "banque-defaut-svm",
+  "version_source": "1",
+  "run_source": "85185de71ac34da0afb1b6f4d9f422ab",
+  "marge_sex_1": 0.0,
+  "marge_sex_2": 0.5,
+  "selection_sur": "validation",
+  "n_validation": 4500,
+  "limite_equite": 0.1,
+  "ecart_rappel_validation": 0.10008829024906057
+}
