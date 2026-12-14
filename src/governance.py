@@ -39,3 +39,38 @@ def controle_equite(groupes, politique):
 
     seuil = Fraction(str(politique["max_recall_gap"]))
     return abs(rappels[0] - rappels[1]) <= seuil
+def erreurs_documentation(fiche, politique, version_attendue):
+    """Lister les informations manquantes ou invalides de la model card."""
+    erreurs = []
+
+    for champ in politique["required_model_card_fields"]:
+        valeur = fiche.get(champ)
+        if champ in ("performance", "equite"):
+            rempli = isinstance(valeur, dict) and bool(valeur)
+        else:
+            rempli = isinstance(valeur, str) and bool(valeur.strip())
+
+        if not rempli:
+            erreurs.append(f"Rubrique absente ou vide : {champ}")
+
+    if fiche.get("version") != version_attendue:
+        erreurs.append("La version de la fiche ne correspond pas au candidat")
+
+    performance = fiche.get("performance")
+    equite = fiche.get("equite")
+    scores = {}
+
+    scores["F1 de test"] = (
+        performance.get("test_f1") if isinstance(performance, dict) else None
+    )
+    for groupe in ("1", "2"):
+        details = equite.get(groupe) if isinstance(equite, dict) else None
+        scores[f"Rappel du groupe {groupe}"] = (
+            details.get("rappel") if isinstance(details, dict) else None
+        )
+
+    for nom, score in scores.items():
+        if type(score) not in (int, float) or not 0 <= score <= 1:
+            erreurs.append(f"{nom} absent ou invalide")
+
+    return erreurs

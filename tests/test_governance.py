@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from governance import controle_drift, controle_equite, controle_performance
+from governance import controle_drift, controle_equite, controle_performance,erreurs_documentation
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,3 +72,48 @@ def test_controle_equite(detectes_1, total_1, detectes_2, total_2, attendu):
         "2": {"defauts_reels": total_2, "defauts_detectes": detectes_2},
     }
     assert controle_equite(groupes, POLITIQUE) is attendu
+
+@pytest.fixture
+def fiche_complete():
+    return {
+        "version": "banque-defaut-svm v1",
+        "usage": "Détecter le défaut de paiement à un mois.",
+        "donnees": "Jeu bancaire UCI 350.",
+        "performance": {"test_f1": 0.5267},
+        "equite": {"1": {"rappel": 0.55}, "2": {"rappel": 0.53}},
+        "limites": "Données historiques de Taïwan.",
+        "surveillance": "Suivre le PSI et le rappel par groupe.",
+    }
+
+
+def test_documentation_accepte_fiche_complete(fiche_complete):
+    erreurs = erreurs_documentation(fiche_complete, POLITIQUE, "banque-defaut-svm v1")
+    assert erreurs == []
+
+
+@pytest.mark.parametrize("valeur", [None, "   "], ids=["absente", "blanche"])
+def test_documentation_refuse_limites_vides(fiche_complete, valeur):
+    if valeur is None:
+        del fiche_complete["limites"]
+    else:
+        fiche_complete["limites"] = valeur
+
+    erreurs = erreurs_documentation(fiche_complete, POLITIQUE, "banque-defaut-svm v1")
+    assert any("limites" in erreur for erreur in erreurs)
+
+
+def test_documentation_refuse_mauvaise_version(fiche_complete):
+    erreurs = erreurs_documentation(fiche_complete, POLITIQUE, "banque-defaut-svm v2")
+    assert any("version" in erreur for erreur in erreurs)
+
+
+def test_documentation_refuse_f1_manquant(fiche_complete):
+    del fiche_complete["performance"]["test_f1"]
+    erreurs = erreurs_documentation(fiche_complete, POLITIQUE, "banque-defaut-svm v1")
+    assert any("F1 de test" in erreur for erreur in erreurs)
+
+
+def test_documentation_refuse_rappel_manquant(fiche_complete):
+    del fiche_complete["equite"]["2"]["rappel"]
+    erreurs = erreurs_documentation(fiche_complete, POLITIQUE, "banque-defaut-svm v1")
+    assert any("Rappel du groupe 2" in erreur for erreur in erreurs)

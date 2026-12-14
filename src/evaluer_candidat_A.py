@@ -24,8 +24,7 @@ from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
 from benchmark_60_configurations import charger_donnees, diviser, variables
-from governance import controle_drift, controle_equite, controle_performance
-
+from governance import controle_drift, controle_equite, controle_performance, erreurs_documentation
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_FILE = ROOT / "config/policy_A.json"
 BENCHMARK = ROOT / "src/benchmark_60_configurations.py"
@@ -200,21 +199,15 @@ def main():
             "surveillance": "Calculer le PSI à chaque nouveau lot, puis le F1 "
                             "et les rappels par groupe dès réception des étiquettes.",
         }
+        
         chemin_carte = dossier / "model_card.json"
         sauvegarder_json(chemin_carte, carte)
         fiche = json.loads(chemin_carte.read_text(encoding="utf-8"))
 
-        champs_vides = [
-            cle for cle in politique["required_model_card_fields"]
-            if not fiche.get(cle)
-            or (isinstance(fiche[cle], str) and not fiche[cle].strip())
-        ]
-        doc_ok = (
-            not champs_vides
-            and fiche["version"] == f"{MODEL_NAME} v{version}"
-            and fiche["performance"].get("test_f1") is not None
-            and all(fiche["equite"][g]["rappel"] is not None for g in ["1", "2"])
+        erreurs_doc = erreurs_documentation(
+            fiche, politique, f"{MODEL_NAME} v{version}"
         )
+        doc_ok = not erreurs_doc
 
         controles = {
             "performance": controle_performance(metriques.get("test_f1"), politique),
@@ -222,6 +215,7 @@ def main():
             "drift": controle_drift(psi, politique),
             "documentation": doc_ok,
         }
+
         echecs = [nom for nom, ok in controles.items() if not ok]
         decision = "REFUSE" if echecs else "ACCEPTE"
 
@@ -230,7 +224,7 @@ def main():
             "politique": politique, "metriques_test": metriques,
             "groupes": groupes, "ecart_rappel": ecart,
             "psi_par_variable": psi, "psi_max": psi_max, "variable_psi_max": pire,
-            "champs_model_card_vides": champs_vides,
+            "erreurs_documentation": erreurs_doc,  
             "controles": controles, "decision": decision, "controles_en_echec": echecs,
         }
         sauvegarder_json(dossier / "rapport_A.json", rapport)
