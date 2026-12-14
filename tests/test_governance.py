@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from governance import controle_drift, controle_performance
+from governance import controle_drift, controle_equite, controle_performance
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,3 +46,29 @@ def test_drift_refuse_une_variable_absente():
 )
 def test_controle_performance(f1, attendu):
     assert controle_performance(f1, POLITIQUE) is attendu
+
+@pytest.mark.parametrize(
+    "detectes_1, total_1, detectes_2, total_2, attendu",
+    [
+        (55, 100, 45, 100, True),
+        (61, 100, 50, 100, False),
+        (50, 100, 61, 100, False),
+        (0,    0, 50, 100, False),
+        (50, 100,  0,   0, False),
+        (30,  50, 60, 100, True),
+    ],
+    ids=[
+        "dix-points-acceptes",
+        "onze-points-refuses",
+        "onze-points-refuses-groupes-inverses",
+        "aucun-defaut-reel-groupe-1",
+        "aucun-defaut-reel-groupe-2",
+        "meme-rappel-effectifs-differents",
+    ],
+)
+def test_controle_equite(detectes_1, total_1, detectes_2, total_2, attendu):
+    groupes = {
+        "1": {"defauts_reels": total_1, "defauts_detectes": detectes_1},
+        "2": {"defauts_reels": total_2, "defauts_detectes": detectes_2},
+    }
+    assert controle_equite(groupes, POLITIQUE) is attendu
