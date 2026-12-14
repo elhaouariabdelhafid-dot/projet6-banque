@@ -32,9 +32,20 @@ print(df["default"].value_counts().sort_index().to_string())
 print("\nNombre de clients par groupe et par cible :")
 print(pd.crosstab(df["SEX"], df["default"], margins=True))
 
+df["SEX"] = df["SEX"].map({1: 0, 2: 1})
+df["EDUCATION"] = df["EDUCATION"].replace({0: 4, 5: 4, 6: 4})
+df["MARRIAGE"] = df["MARRIAGE"].replace({0: 3})
+
+df = pd.get_dummies(
+    df, columns=["EDUCATION", "MARRIAGE"], dtype=int
+)
+df["default"] = df.pop("default")
+
 output = root / "data" / "processed" / "credit.csv"
 output.parent.mkdir(parents=True, exist_ok=True)
 df.to_csv(output, index=False)
+
+
 
 print("\nSHA-256 du fichier source :", sha256(source.read_bytes()).hexdigest())
 print("Vérification réussie.")
