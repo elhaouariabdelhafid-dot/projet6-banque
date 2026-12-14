@@ -1,6 +1,6 @@
 # Projet 6 — Gouvernance CI/CD d’un modèle bancaire
 
-Binôme : Abdelhafid El Haouari et Ismail — ENSA de Fès.
+Binôme : Abdelhafid El Haouari et Ismail Zahraoui— ENSA de Fès.
 
 ## Objectif
 Autoriser ou bloquer la promotion d’un modèle de prédiction de défaut
