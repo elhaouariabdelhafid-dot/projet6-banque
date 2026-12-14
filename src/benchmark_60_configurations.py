@@ -28,6 +28,7 @@ ANCIEN = DOSSIER / "16_configurations.csv"
 URL = "https://archive.ics.uci.edu/static/public/350/data.csv"
 
 
+
 def charger_donnees():
     # Même source et même ordre de clients que dans le benchmark du notebook.
     local = ROOT / "data/raw/uci_350.csv"
