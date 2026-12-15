@@ -1,0 +1,83 @@
+{
+  "candidat": "B",
+  "version_mlflow": "2",
+  "run_id": "ceb4aee61f7c4a149923e9ba9257d42f",
+  "scenario": {
+    "candidat": "B",
+    "modele_source": "banque-defaut-svm",
+    "version_source": "1",
+    "run_source": "85185de71ac34da0afb1b6f4d9f422ab",
+    "marge_sex_1": 0.0,
+    "marge_sex_2": 0.5,
+    "selection_sur": "validation",
+    "n_validation": 4500,
+    "limite_equite": 0.1,
+    "ecart_rappel_validation": 0.10008829024906057
+  },
+  "politique": {
+    "policy_version": "banque-v1",
+    "decision_margin": 0.0,
+    "min_f1": 0.52,
+    "max_recall_gap": 0.1,
+    "max_psi": 0.2,
+    "psi_variables": {
+      "X1": "LIMIT_BAL",
+      "X6": "PAY_0",
+      "X12": "BILL_AMT1",
+      "X18": "PAY_AMT1"
+    },
+    "required_model_card_fields": [
+      "version",
+      "usage",
+      "donnees",
+      "performance",
+      "equite",
+      "limites",
+      "surveillance"
+    ]
+  },
+  "metriques_test": {
+    "test_f1": 0.522812667740204,
+    "test_precision": 0.5610599078341014,
+    "test_rappel": 0.4894472361809045,
+    "test_accuracy": 0.8024444444444444,
+    "test_roc_auc": 0.7533546477035677,
+    "test_average_precision": 0.5153410947497563,
+    "tn": 3124,
+    "fp": 381,
+    "fn": 508,
+    "tp": 487
+  },
+  "groupes": {
+    "1": {
+      "defauts_reels": 431,
+      "defauts_detectes": 220,
+      "rappel": 0.5104408352668214
+    },
+    "2": {
+      "defauts_reels": 564,
+      "defauts_detectes": 267,
+      "rappel": 0.4734042553191489
+    }
+  },
+  "ecart_rappel": 0.037036579947672454,
+  "psi_par_variable": {
+    "LIMIT_BAL": 0.003307407184649938,
+    "PAY_0": 0.005853242593251356,
+    "BILL_AMT1": 0.006066158732468416,
+    "PAY_AMT1": 0.0048473823926741015
+  },
+  "psi_max": 0.006066158732468416,
+  "variable_psi_max": "BILL_AMT1",
+  "erreurs_documentation": [],
+  "controles": {
+    "performance": true,
+    "equite": true,
+    "drift": true,
+    "documentation": true
+  },
+  "decision": "ACCEPTE",
+  "controles_en_echec": [],
+  "champion_avant": "1",
+  "champion_apres": "2"
+}
