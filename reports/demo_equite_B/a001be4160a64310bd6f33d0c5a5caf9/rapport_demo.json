@@ -1,0 +1,39 @@
+{
+  "experience": "demonstration_controlee_equite",
+  "run_demo": "a001be4160a64310bd6f33d0c5a5caf9",
+  "run_source_B": "ceb4aee61f7c4a149923e9ba9257d42f",
+  "decision": "REFUSE",
+  "motifs": [
+    "equite"
+  ],
+  "controles": {
+    "performance": true,
+    "equite": false,
+    "drift": true,
+    "documentation": true
+  },
+  "groupes": {
+    "1": {
+      "defauts_reels": 20,
+      "defauts_detectes": 20,
+      "rappel": 1.0
+    },
+    "2": {
+      "defauts_reels": 20,
+      "defauts_detectes": 10,
+      "rappel": 0.5
+    }
+  },
+  "f1_demo": 0.8571428571428571,
+  "ecart_rappel_demo": 0.5,
+  "psi_lot_stable": {
+    "LIMIT_BAL": 0.003307407184649938,
+    "PAY_0": 0.005853242593251356,
+    "BILL_AMT1": 0.006066158732468416,
+    "PAY_AMT1": 0.0048473823926741015
+  },
+  "champion_demo_avant": "1",
+  "champion_demo_apres": "1",
+  "champion_historique_avant": "2",
+  "champion_historique_apres": "2"
+}
