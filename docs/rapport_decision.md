@@ -37,3 +37,11 @@ Une promotion exige les quatre contrôles suivants : F1 ≥ 0,52 ; écart absolu
 - [B historique](../reports/candidat_B/ceb4aee61f7c4a149923e9ba9257d42f/rapport_B.json)
 - [B démo équité](../reports/demo_equite_B/a001be4160a64310bd6f33d0c5a5caf9/rapport_demo.json)
 - [C démo drift](../reports/candidat_C/da240759f0444955b00c68f08c27c1df/rapport_C.json)
+
+## Discussion des seuils
+
+- **Performance — F1 minimal de 0,52.** Sur le test historique, A obtient 0,5267 et B obtient 0,5228. Avec un seuil de 0,525, A passerait encore et B serait refusé pour performance. Cet exemple montre que la décision est sensible au seuil choisi. Pour un usage bancaire, le choix devrait tenir compte du coût d’un défaut manqué et de celui d’une fausse alerte.
+- **Équité — écart maximal de 10 points de rappel.** Avec les mêmes marges de décision, B présente un écart de 10,01 points sur la validation et de 3,70 points sur le test historique. La décision dépend donc aussi des clients présents dans chaque lot. Pour interpréter un résultat proche de la limite, il est utile de présenter les effectifs de défauts réels de chaque groupe avec les rappels.
+- **Drift — PSI maximal de 0,20 par variable.** Dans le scénario C, le PSI de BILL_AMT1 atteint 0,12948 et celui de LIMIT_BAL atteint 0,84948. Avec un seuil de 0,10, les deux variables seraient signalées. Avec notre seuil de 0,20, seule LIMIT_BAL déclenche le refus. Avant un usage réel, on pourrait comparer plusieurs périodes stables pour estimer la fréquence des alertes.
+
+Ces comparaisons illustrent la sensibilité des décisions. Toutes les décisions publiées dans ce rapport utilisent la politique figée avant le test final.
