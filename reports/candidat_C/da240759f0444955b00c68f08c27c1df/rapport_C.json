@@ -1,0 +1,59 @@
+{
+  "candidat": "C",
+  "run_id": "da240759f0444955b00c68f08c27c1df",
+  "version_mlflow": "3",
+  "version_source_demo": "1",
+  "run_source_historique": "85185de71ac34da0afb1b6f4d9f422ab",
+  "decision": "REFUSE",
+  "controles": {
+    "performance": true,
+    "equite": true,
+    "drift": false,
+    "documentation": true
+  },
+  "motifs": [
+    "drift"
+  ],
+  "test_f1": 0.5267406659939455,
+  "f1_reference_A": 0.5267406659939455,
+  "matrice_confusion": {
+    "tn": 3040,
+    "fp": 465,
+    "fn": 473,
+    "tp": 522
+  },
+  "groupes": {
+    "1": {
+      "defauts_reels": 431,
+      "defauts_detectes": 220,
+      "rappel": 0.5104408352668214
+    },
+    "2": {
+      "defauts_reels": 564,
+      "defauts_detectes": 302,
+      "rappel": 0.5354609929078015
+    }
+  },
+  "psi_stable": {
+    "LIMIT_BAL": 0.003307407184649938,
+    "PAY_0": 0.005853242593251356,
+    "BILL_AMT1": 0.006066158732468416,
+    "PAY_AMT1": 0.0048473823926741015
+  },
+  "psi_C": {
+    "LIMIT_BAL": 0.8494790724225576,
+    "PAY_0": 0.07886270704520408,
+    "BILL_AMT1": 0.1294776811250439,
+    "PAY_AMT1": 0.12589021740737838
+  },
+  "variables_en_depassement": [
+    "LIMIT_BAL"
+  ],
+  "seuil_psi": 0.2,
+  "q3_LIMIT_BAL": 240000.0,
+  "n_production": 3000,
+  "n_haut": 2100,
+  "graine": 42,
+  "champion_avant": "1",
+  "champion_apres": "1"
+}
